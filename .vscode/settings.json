@@ -1,0 +1,29 @@
+{
+  
+  "java.errors.incompleteClasspath.severity": "ignore",
+  "java.compile.nullAnalysis.mode": "disabled",
+  "java.analysis.disabled": true,
+  "java.referencesCodeLens.enabled": false,
+  "java.implementationsCodeLens.enabled": false,
+  "java.semanticHighlighting.enabled": false,
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.import.generatesMetadataFilesAtProjectRoot": false,
+  "files.exclude": {
+  "**/.classpath": true,
+  "**/.project": true,
+  "**/.settings": true
+  },
+
+  "java.sources.organizeImports.starThreshold": 999,
+  "java.sources.organizeImports.staticStarThreshold": 999,
+  
+    "java.configuration.runtimes": [
+      {
+        "name": "JavaSE-1.8",
+        "path": "/Users/Prism/8.0.462.fx-zulu",
+        "default": true
+      }
+    ],
+    "java.home": "/Users/Prism/8.0.462.fx-zulu",
+    "java.configuration.autoDetectJavaHome": false
+}

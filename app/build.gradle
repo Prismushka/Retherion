@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Подключаем все JAR-файлы из ../libs/
+    implementation fileTree(dir: '../libs', include: ['**/*.jar'])
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java']
+        }
+        resources {
+            srcDirs = ['src/main/resources', '../../assets']
+        }
+    }
+}
+
+task clientJar(type: Jar) {
+    archiveBaseName = 'minecraft-client'
+    destinationDirectory.set(file("$buildDir/libs"))
+    manifest {
+        attributes(
+            'Main-Class': 'net.minecraft.client.Bootstrap'
+        )
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from sourceSets.main.output
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+}
+
+build.dependsOn clientJar
+
+task startC(dependsOn: clientJar, type: JavaExec) {
+    dependsOn clientJar
+    group = "run"
+    description = "Запуск Minecraft клиента с указанием нативок"
+
+    main = 'net.minecraft.client.Bootstrap'
+    classpath = files(
+        sourceSets.main.output,
+        configurations.runtimeClasspath,
+        tasks.clientJar.outputs.files
+    )
+
+    // Замените на реальный путь к нативкам (распакованным!)
+    def nativesPath = "$projectDir/natives"
+    jvmArgs = ["-Djava.library.path=$nativesPath"]
+}
+
+
+application {
+    mainClass = 'net.minecraft.client.Bootstrap'
+}
